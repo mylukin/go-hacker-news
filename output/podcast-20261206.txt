@@ -1,0 +1,83 @@
+Hello everyone, this is the 2026-12-06 episode of Hacker News Daily Podcast. Today, we...
+
+Start with a question: When an AI says it has solved a math problem, how do we know it’s right? We’ll also watch the work grow as we climb a cryptography challenge ladder, find out what happened when researchers left fake AI servers open to the internet, and read a message hidden in a Zürich law office window.
+
+One note before we start: No Hacker News comments came with today’s stories. The questions and reactions you’ll hear are ways to think about the news, not quotes from readers.
+
+First up, two open tools for math research: Hy4 and HyProver. The authors tested them on 140 unsolved problems from different areas of math. The point of using open problems is that there’s no known answer for a model to have picked up during training. The models could search the web, and they were tested more than once.
+
+GPT-6.1 Sol led the single-attempt test. It solved 59.3 percent of the problems at an average cost of $1.55 per problem. Hy4 solved 26.4 percent at $4.81 per problem. But the team also measured something that matters just as much in research: what happens when a model gets stuck? The authors say 9.5 percent of Hy4’s claimed solutions had errors. And in 95.7 percent of its unsuccessful attempts, Hy4 admitted that it had not solved the problem.
+
+One result came from geometric tomography, the study of what you can learn about a shape by looking at its slices. Hy4 found an example that went against a claim open since 1961. It used shears, which shift a shape without changing its area, and curves that stay in place under a rule of motion. HyProver took the result to higher dimensions and to more general ways of measuring chords. The authors also reported results on equations for rough fluid flows, reaction-diffusion equations, and quantum Hamiltonians.
+
+The team released Hy4’s weights, its records of how it worked through the problems, its failed attempts, and the HyProver code. The authors argue that this makes the work easier to check and lets mathematicians use AI as an assistant, not a replacement. The failed attempts are useful in their own right: they show what didn’t work. But eight tries on one problem can show what a system can do without telling us how often it can do it again. And when web search and other tools are part of the system, it’s hard to tell what came from the base model. Can an outside team match the results and costs, and grade the proofs the same way? Until then, a proof the system accepts still needs a careful human check.
+
+From what models can do, let’s turn to how we make them smaller. Quantization saves space and can make a model faster by storing numbers with fewer bits. But there’s a catch during training. In the forward pass, the model uses rounded values. In the backward pass, when it works out how to change its weights, a common method called the Straight-Through Estimator, or STE, acts as if that rounding didn’t happen. The authors of a new paper say that gap can hurt model quality.
+
+Their method is called Rotated Fourier Surrogate, or RFS. It uses a rotated Fourier method to build a gradient, the signal that tells the model how to adjust, that better follows the way quantization works. The authors say the signal stays stable, the math behind it looks sound, and the method fits into existing training setups with little extra work.
+
+They tested integer and floating-point formats, both model weights and the values produced as data moves through the model. They tried it during training, when teaching a smaller model from a larger one, and when making a model smaller after training. The tests cover language models, image diffusion models, vision transformers, and convolutional networks. The paper reports gains over strong existing methods.
+
+With a paper this broad and an author list this long, the next useful step is an outside test. How big are the gains on each job? Could a simpler gradient do as well? And will the tuned code run well on your hardware without adding a lot of work when something breaks?
+
+Now let’s look at the apps AI helps build. A new design guide starts with a rule from film: Move the camera to help tell the story, not to show that you can move it. In an app, the same rule applies. A design choice should help people see where they are, what’s happening, or what to do next.
+
+The author says AI sees a lot of sites with purple fades and rounded boxes, so it gives us more of the same. People who rate AI work may also give extra credit to designs that look fancy at first glance. Sometimes an AI even shows users notes meant for the team that built the app. If all you want to do is save a file, you don’t need to know what tools the team used.
+
+A title like “Project Settings” doesn’t need a small label above it that says “Configuration Module.” A green dot doesn’t need to blink just because you’re signed in. Save that kind of signal for a lost connection or a file that’s still being saved. Try more space and a larger title before you put another box inside a box. Pick one main color. Use an icon when it makes an action clearer. And say “Track bugs” instead of “Supercharge your work.” The point isn’t to trade purple for soft colors and old-style type. If everyone makes the same trade, the apps will still all look alike.
+
+Next, what happens when an AI service is left open to the internet? A research team ran fake LiteLLM, Ollama, and vLLM servers for four weeks. They logged 426,832 requests from 11,312 addresses. The first clearly harmful request arrived within five hours. Within a week, 700 to 1,000 addresses were showing up each day. Thirty-eight percent appeared only once, and the middle address by request count sent just two requests.
+
+Most of the traffic wasn’t people talking to a model. About 76.5 percent of requests checked things like model lists, software versions, or whether the server was up. Only about 6 percent of addresses asked for text. Searches for MCP tool servers were more common than real model questions. Some visitors tried riddles, math problems, or changing instructions to see if a real model was there. One client sent the exact same answer test 6,408 times.
+
+The team marked about 16 percent of all traffic as clearly hostile. Some requests looked for backups, private settings, Git files, and cloud keys. Others went after WordPress or Fortinet, or tried to reach files outside the folders the server was meant to share. That traffic had little to do with AI. The more specific risk was open model management. Ollama has controls to create, copy, download, and delete models. The researchers saw attempts to read protected system files, make servers call out, and look for other systems on private networks. They also raised the risk that someone could swap a real model for a harmful one.
+
+Traffic on a decoy won’t tell you exactly what happens at a real company. But for a developer, the useful lesson is that many visitors were looking for easy openings, not clever ways to trick a model into saying something. Put access checks on the controls, limit which networks can reach them, and keep logs you can review. A server isn’t private just because you haven’t shared its address.
+
+Staying with security, a live challenge page asks how fast you can solve the elliptic curve discrete logarithm problem, or ECDLP. Here’s the idea: start with a known point on a curve, multiply it by a secret number, and publish the new point. Given the two points, can you work backward to find the number?
+
+The site measures the work in operations on the curve. Its estimates use a method called Pollard’s rho, which takes work on roughly the scale of the square root of the number of choices. That means adding two bits to the size of the search roughly doubles the work.
+
+The ECDLP-36 warm-up takes about two to the eighteenth operations and can finish in under a second in a browser using WebAssembly. ECDLP-52 goes up to two to the twenty-sixth. The site puts that at about half a second on a CPU running native code, or a minute or two in a browser. ECDLP-64 takes about two to the thirty-second operations and is aimed at several CPU cores or a GPU. At ECDLP-80, it’s two to the fortieth, or an estimated 15 to 60 minutes on one GPU. ECDLP-96 is up at two to the forty-eighth, and the page lists no verified solution.
+
+Older curves like secp112r1, P-160, and P-192 come next. The 112-bit entry brings us back to 2009, when a result on a curve of that size used 200 PlayStation 3 consoles. Then there are the curves used in real products: Curve25519, secp256k1, P-256, and P-384. The estimates there start around two to the 126th or two to the 128th and reach two to the 192nd.
+
+It’s worth asking how the site checks its times and results, and worth remembering that it’s showing one kind of attack, not every possible attack. The older rows are a reason to review old software. The small rows are a good way to see what a browser, a CPU, and a GPU can each do. But beating a practice curve doesn’t put you close to breaking a modern key.
+
+Now to a story about where advanced chips end up. The New Republic, citing CBS News, reports that US Commerce Secretary Howard Lutnick and other senior officials held up checks into whether Nvidia chips were sent to China against US rules. A spokesperson for Lutnick said the claims that he got in the way of cases were completely false.
+
+The Commerce Department has a team that tracks where US companies send advanced technology and can pass possible crimes to law enforcement. CBS sources said Lutnick and Jeffrey Kessler, who led that team, slowed checks on companies outside the US that were suspected of selling chips to China. One former official said some cases simply died inside the department. Some investigators took the unusual step of sharing their work with the FBI. Some tips led to cases about chips worth billions of dollars that may have been moved overseas in secret.
+
+One CBS source said there had been 50 or 60 Nvidia chip cases, and that the number fell sharply after meetings with Nvidia chief Jensen Huang and the company’s top lawyer. CBS also reported that staff were told not to look into Megaspeed, which had bought $13 billion in Nvidia servers. Huang told senators he had a relationship with the head of Megaspeed and kept meeting with her after reading reports that the company had sent chips to China against US rules. He denied breaking any rules on chip sales.
+
+Over in the world of bitcoin, the Mt. Gox repayment deadline has moved for the fourth time. It’s now October 31, 2027. Mt. Gox was one of the biggest bitcoin exchanges before it stopped withdrawals in February 2014. Later that month it said about 850,000 bitcoin were missing. In March it found about 200,000 bitcoin in an old wallet it had thought was empty. That wallet and earlier coin sales funded most of the repayments. Most of the missing coins weren’t recovered.
+
+The first plan was to pay people in Japanese yen. In 2021, a court approved a plan to pay them mostly in bitcoin and bitcoin cash. To get those coins, people had to open an account with one of the services handling payments. The first deadline was in October 2023, but bitcoin payments didn’t start until July 2024. More than 17,000 people got paid in the first month. By March 2025, that was about 19,500 out of an estimated 24,000.
+
+Some people still had to open an account or prove who they were. For others, the payment simply didn’t go through. An outside estimate puts the remaining balance at about 34,000 bitcoin, roughly a quarter of what was there before payments started. The person in charge hasn’t said when the next payments will go out.
+
+The rise in bitcoin’s price made some payments worth far more than people had expected. But for more than a decade, they couldn’t sell those coins or use them to pay a bill. Another year gives people time to fix account problems. It’s also hard to trust a date that has moved four times. And the old wallet raises a question that still matters: If a company holds your coins, how sure is it that it knows where they are? A court can say the coins are owed to you. That’s not the same as having them back.
+
+Let’s take a walk past a law office in Zürich. Since 2015, its window has held a work by the artist Urs Beat Roth. To most people, it’s a set of strange shapes. To one writer, the repeated symbols and bits of punctuation made it look like something you could read.
+
+The writer guessed that, from outside, the signs read right to left. They copied them from photos, using a corner and two height numbers to give each sign a name, like D42. That gave them a system with 48 possible symbols. Repeated groups suggested that each sign stood for a fixed letter. So the writer let a program try different letter maps. It used simulated annealing to search through many possible answers and gave higher scores to common groups of four letters.
+
+German was a good first guess. This was Zürich, and the words looked long. But the program kept finding text that was only almost readable. Latin did much better. One panel says the work was made for the Zürich lawyers Silvanus and Albanus by Ursus Beatus Ruber. The names point to the law firm Walder Wyss and to Urs Beat Roth himself. The other panels carry lines from Ovid’s Metamorphoses about the four ages of the world. The vertical bars mark the ends of lines in the poem, and the shapes follow an ordered alphabet.
+
+The search saved a lot of work by hand, and Claude was used along the way. But the writer still had to copy the signs, test the ideas, and check that the result made sense. And even if you never read a word of Latin, the window still works as public art. The code gives you one more reason to stop and look.
+
+Speaking of old texts on unusual screens, one writer paid $20 for a used Kindle Paperwhite to see if it was still good for reading in 2026. It was the first Paperwhite, from 2012, but Amazon called it the fifth Kindle because four earlier models came before it. It has a six-inch screen with a built-in light. The writer bought it because reading on a phone made their eyes tired.
+
+You don’t need to change the software to read on it. You can no longer sign in to Amazon on this model, and it doesn’t open EPUB books on its own. But Calibre can change the file type, and you can copy books over USB. The writer changed the software anyway to try new apps. KOReader opens EPUB files as they are. Large PDFs take longer to open, but page turns still feel fast enough.
+
+With Wi-Fi mostly off, the writer could read without alerts. After a week of short reading sessions, the battery was still close to 90 percent. The back had gone sticky with age, but a case covered it. The writer’s eyes seemed to tire less quickly, though a week was too soon to say for sure. Next on the list: reading news feeds or seeing if the Kindle can control lights and other devices at home.
+
+And finally, something to drink while you read: coconut water. One writer got curious about why the cold, sometimes pink kind tastes so different from the usual bottle. Like apple or grape juice, coconut water can lose some of its smell and flavor when heated. Before 2011, nearly all coconut water sold in US stores was treated with heat. Then Harmless Harvest introduced a version treated with high pressure instead. That didn’t make it safe to keep at room temperature, so it had to stay cold.
+
+Coconuts need tropical weather, which makes them hard to grow in much of the US. The unpasteurized drink costs about twice as much as regular versions. The writer says it may keep slightly more nutrients. And the pink color isn’t added dye: oxygen can change the color, a bit like it turns a cut apple brown.
+
+Taste also depends on where the coconut grew and how old it was when picked. Thai and Vietnamese coconuts can taste different. Some bottles taste earthy and deep. Others taste bright and sweet. The writer tried more than 40 products from 30 brands, kept the results in a spreadsheet, and put Harmless Harvest, Nana’s Farms, and Kirkland at the top.
+
+That’s one person’s taste test, not a study. And “raw” might not be the word you’d pick for a drink treated with high pressure. You might care more about price, food safety, or how long a bottle keeps than where the coconut grew. But the next time two bottles of coconut water taste nothing alike, you’ll have a better idea why.
+
+That’s it for Hacker News Daily Podcast. Thanks for listening, and see you next time.
