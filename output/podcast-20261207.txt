@@ -1,0 +1,53 @@
+Hello everyone, this is the 2026-12-07 episode of Hacker News Daily Podcast. Today, we... start with two Linux bugs and what system admins can do about them. Then we’ll look at a GitHub outage, a plan to fight spam across open source projects, and three stories about what happens when people put AI tools to work.
+
+First, a report on the Linux security mailing list says a user can take over another program’s TCP port without admin access. The report traces the bug back to Linux 4.11, which came out in 2017.
+
+Think of a TCP port as a numbered door where a program waits for network connections. Before Linux lets a program use a port, it checks whether that would get in the way of another program. To save time, Linux could reuse the result of an earlier check. But that shortcut missed some settings that affect which connections a program can accept.
+
+The report says the bug can affect services that listen on all IPv4 addresses on a machine. A person or app needs access to that same machine. The real service can keep running even as new connections go to the wrong program, which can then read what clients send. The fix keeps the speed gain but checks the settings that were missed. The report lists updates for several supported Linux versions. Changing who can use a port might help, but it can also break services. The report recommends updating the kernel.
+
+The second Linux story is about traffic coming in from the network. Orca Security reports that an IPv6 bug, called CVE-2026-139281, can let traffic through a firewall that should block it. A French government security team found the bug. Orca dates it to 2006, so it went unnoticed for about 21 years.
+
+IPv6 data can arrive in pieces that Linux has to put back together. A bug in how Linux handles those pieces while tracking connections means the firewall can think the data is going to one service while Linux sends it to another. That can affect iptables and nftables rules that use IPv6 connection tracking. An attacker does not need to log in first.
+
+When Orca published its post, there was no public demo and no report of an attack using the bug. Orca still recommends updating systems that face the internet first. Check your Linux provider’s security notes, since fixes don’t reach every system at the same time. If you can’t update yet, Orca suggests turning off IPv6 on systems that don’t need it. Blocking IPv6 packet pieces at the edge of your network is another short-term option, but check what that might break before making the change.
+
+Over at GitHub, Actions and Pages had problems today. Actions runs jobs like building and testing code, while Pages hosts websites.
+
+At 19:29 UTC, GitHub said it was looking into trouble with Actions. Three minutes later, it warned that jobs could fail or take longer than usual, whether they were still waiting or already running. At 19:33, GitHub said Pages was also slower than usual.
+
+By 19:42, GitHub had taken steps to reduce the problem, and both services were getting better. Some users still had to wait while GitHub worked through the jobs that had piled up. At 19:56, GitHub said it was watching both services. Two minutes later, it said they were back to normal. The incident was closed at 20:09, forty minutes after the first alert. The updates didn’t give a cause. GitHub said a full report would follow.
+
+Staying with GitHub, an open source writer has a proposal for dealing with spam: let projects share block lists. AI makes it easy to send lots of code changes that look useful, but someone still has to check them. The writer says some changes are good enough that they’d normally help finish them. But if the person sending the change is just passing feedback back to an AI tool, the writer would rather make the change directly.
+
+Blocking an account in one GitHub group doesn’t stop it from sending requests to another. And people who run a project don’t always have the power to block an account for the group that owns it. That leaves them closing requests one by one or asking a group admin to step in.
+
+The idea is to make block lists work a bit like ad blockers. A team could keep a list in a text file and review changes to it the same way it reviews code. Some projects already use tools like Vouch, but those tools only help the projects and groups that set them up. With GitHub support, users and groups could pick lists they trust, based on rules that fit their projects.
+
+That could save a small team time, but a list meant to stop spam could turn into a list of people its owners don’t like. Someone making their first code change could make one honest mistake and end up blocked from several projects, with no one to speak up for them. Should people be told why they were blocked? Should a block end after a set time? Some teams might give a warning first, while others need to stop repeat spam right away. And teams may disagree about whether a change counts as spam if the person used AI but checked the work. Clear rules would help teams choose a list, but someone would still have to review reports and fix bad calls.
+
+Now to Cohere, which has released two models that turn speech into text: Transcribe 2 and the smaller Transcribe 2 Nano. The aim is to make fewer mistakes on real recordings, where people have different accents and there’s often noise in the room.
+
+Both models are available under the Apache 2.0 license and can run on your own computer or server. They were trained on 14 languages, including Arabic, French, and Japanese, and can tell which language is being spoken without being told first. You can get a word-for-word copy or a cleaner version that’s easier to read. Both can also show when each word was said, so you can search a video and jump to the right moment.
+
+Cohere reports a word error rate of 4.39 percent for Transcribe 2 across seven English tests, and 2.55 percent across six European languages. Nano is about a quarter the size of the first Cohere Transcribe model, but Cohere says it’s just as accurate overall. Nano also beat two paid services in the English tests. The larger model did especially well on group talks recorded with microphones far from the speakers, on English spoken with different accents, and on speech that switched languages in the middle of a sentence. Both models stayed below a 9 percent error rate across six tests with long English recordings. One point to keep in mind: Cohere’s highest speed numbers come from running many recordings at once on a powerful graphics card.
+
+Cohere’s post also quotes people who tried the models. The maker of Handy says Nano feels instant on a Mac and works well for everyday voice typing. An OpenWhispr co-founder was surprised by how many words the small model got right on a normal laptop. TypeWhisper recommends the larger model for voice typing in six European languages. The founder of Spokenly says clean mode is a big reason the app will make it the first choice for English voice typing without internet access. The founder of Whisper Memos says it made about a third as many mistakes as other open models on real voice notes in ten languages. And the founder of NAMAA liked how well it handled both Saudi speech and standard Arabic.
+
+Cohere picked those quotes, and its own results show that other services made fewer mistakes on some tests where people mixed languages. If you’re choosing between the two models, try both on a recording you already know is hard to get right.
+
+Next, a warning for anyone trying to repeat an older AI study. Ethan Mollick said on Bluesky that two OpenRouter links may not give you the models named on them. The links are labeled GPT-4 and GPT-3.5. Mollick says he used Astra to check them and found GPT-4.1 mini and GPT-4o instead. His short post doesn’t say which link led to which model, or how the check worked.
+
+Many older studies used GPT-4 or GPT-3.5. Asking the same questions again can still be useful. But if a new model gives better or worse answers, that tells you what the new model does, not whether the old result holds up. Once an old model is gone, a name on a link isn’t enough to bring it back.
+
+Finally, at the Reef Futures meeting, a writer watched people who protect coral reefs use AI to build their own tools. Many had never written code. Some work where there’s very little power. Some are volunteers who pay their own way and have no one to help with tech.
+
+They’re making tools to log what they see on dives and track coral health over time. They’re also building sites to raise money and sell things to support the work. AI can help them use code from GitHub without learning how to set it up. In one example, a worker on a beach with a laptop and a phone signal can ask Claude to run a university tool that looks for signs of coral disease in video from that day’s dive.
+
+The writer thinks parents and others could do the same for problems they know well. A tool doesn’t have to work for everyone if it does what one small group needs. The advice for software teams is to spend time with the people who use their tools. If you solve the wrong problem, users may ask AI to build something that’s good enough for them. It may also be worth building fewer screens and making good data easy and cheap for other tools to use. A reef worker might simply ask for the weather on a map and let the AI find the data.
+
+A reef worker may know what to track better than a developer who’s never been on a dive. But knowing what to track isn’t the same as knowing when the software got it wrong. If a tool misses signs of disease, will anyone notice before the team makes a decision? A rough tool may still save hours of work by hand. The harder test might come a year later, when the volunteer who built it leaves, or when the phone signal drops and the team finds out what still works. Being able to build a tool is a real gain, but it doesn’t replace the money or staff these teams need.
+
+A quick note before we go: we didn’t have Hacker News comments for today’s stories. The questions we raised are for discussion, not a report of what readers said. We also left out three items, including “Xbox CLI,” because we didn’t have enough of the original articles to cover them well.
+
+That’s it for Hacker News Daily Podcast. Thanks for listening.
