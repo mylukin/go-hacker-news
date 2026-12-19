@@ -1,0 +1,411 @@
+Hello everyone, this is the 2026-12-19 episode of Hacker News Daily Podcast. Today, we... take a look at the growing debate about freedom in AI research, a blind programmer's way of reading code, a Wikipedia for New York City, an unusual medical case that looks like human hibernation, and several interesting projects that bring technology and everyday life together.
+
+Let's get started.
+
+Our first group of stories is about Anthropic, the company behind Claude, and its plans to limit certain kinds of AI research.
+
+A new website called Dump Claude is asking people to stop paying for Claude. The campaign says its goal is to protect open AI research.
+
+The website points to a court ruling and says Anthropic downloaded more than seven million copies of books without permission. Book publishers say five million of those copies came through BitTorrent, a system for sharing files over the internet.
+
+The campaign also points out that Anthropic used open tools such as PyTorch and JAX to build Claude. However, the company keeps Claude's model weights private. These weights are the numbers that control how the AI model works.
+
+The website also claims that Anthropic made certain answers less useful without clearly telling users. It raises further concerns about the company's support for new AI safety laws.
+
+But the biggest issue is Anthropic's plan for its next Opus model.
+
+The new model will limit help with the early stage of training new AI models, a process known as pre-training. In Claude's apps, some of these requests will be sent to an older model instead. Anthropic's own internal research models will not have the same limits.
+
+The campaign argues that this creates an unfair situation. Anthropic can use powerful AI tools to improve its own technology, while outside researchers have less access to those tools.
+
+Dump Claude provides instructions for canceling subscriptions and asks users to share pictures of their cancellation notices.
+
+The website checks each picture for a price and words about canceling. However, it cannot independently confirm that someone has really canceled their subscription.
+
+The website says it deletes both the picture and the text after checking them.
+
+At the time of the report, the campaign displayed two cancellation reports, with an estimated total saving of 4,800 dollars per year.
+
+That number comes from reports made by users. It is not a confirmed measure of how much money Anthropic has lost.
+
+There are several ways to look at this campaign.
+
+Outside researchers may ask why Anthropic should have access to tools that others cannot use for the same research.
+
+On the other hand, supporters of AI safety limits may argue that a company should restrict its tools if it believes they could cause serious harm.
+
+Paying customers might be less interested in this larger debate. They may simply want to know when Claude switches to an older model, or whether the answers they receive are still useful.
+
+It is also important to separate different questions.
+
+Using open-source tools does not always mean a company must share everything it builds with them. The question of how Anthropic collected books is also different from the question of whether Claude's weights should be public.
+
+Developers who support open AI research may choose to spend their money on models they can download, study, and run themselves.
+
+Our second story continues this debate.
+
+A GitHub project has introduced a software license called MIT plus No Claude.
+
+The license works much like the popular MIT license, but with one major exception: it excludes Anthropic.
+
+Most people can copy, change, share, and sell work under this license. It can be used for software, research, documentation, and data.
+
+However, it gives no such permission to Anthropic, its related companies, or people working for the company. This includes using the material to train or test AI models.
+
+The authors say their decision is a response to Anthropic's planned restrictions on AI research.
+
+They argue that developers should not have to share their work with a company that limits the research tools available to them.
+
+Project owners can use this license by adding a LICENSE file and putting their name on the copyright line.
+
+The project also explains how to list the license in JavaScript, Rust, and Python packages.
+
+It provides information about asking Anthropic's web bots not to visit websites you control. However, those website rules cannot be used in the same way for projects hosted on GitHub.
+
+There is an important difference between making source code public and making it open source.
+
+Because this license excludes a particular company, it does not meet the standard definition of an open-source license.
+
+You should also only apply it to work you own or have permission to license.
+
+Some developers may see this project as a fair way to express disagreement with Anthropic.
+
+Others may argue that open source works because everyone follows the same rules. Adding special exceptions could make software packages harder for teams to use.
+
+Claude users may also wonder whether asking the chatbot to explain some code would involve sending that code to Anthropic.
+
+Companies trying to follow the license might need to check which external services receive their source code.
+
+There is also the difficult question of how an author could discover whether their work was used to train an AI model.
+
+In practice, this license may be more effective as a public statement than as a way to prevent AI training.
+
+For developers, the choice is whether making that statement is worth giving up a license that everyone can use.
+
+Next, Mark Kretschmann has published a related argument on X, saying Anthropic is becoming a threat to freedom in AI research.
+
+He takes us back to 2017, when researchers at Google shared a new AI design called the Transformer.
+
+That design became an important part of the technology behind modern AI chatbots.
+
+Kretschmann argues that Anthropic built its business on many years of research that other people shared openly. He worries that the company is now making it harder for others to make the next major discovery.
+
+He points to a sentence from Anthropic's announcement:
+
+"Our internal research models do not have these limits."
+
+To him, this sounds like one rule for Anthropic and another rule for everyone else.
+
+One safety concern behind these restrictions is that powerful AI models could help researchers build even more powerful AI models. Those new models could then help build better ones again.
+
+However, Kretschmann is particularly concerned about restrictions on research that could make AI cheaper to train.
+
+Training large AI models requires an enormous amount of computing power. If researchers find ways to reduce these costs, smaller companies and independent researchers could test ideas that are currently too expensive.
+
+Open-source AI projects could also have a better chance of competing with major technology companies.
+
+Kretschmann further argues that Anthropic is asking governments to gain more power to stop companies from training or releasing certain models.
+
+His larger concern is that a small group of companies could eventually decide who is allowed to carry out advanced AI research.
+
+Of course, there is another side to this argument.
+
+It may be easier for a company to watch how its AI systems are used internally than to control how millions of people use them publicly.
+
+Under that view, different rules do not always mean unfair treatment.
+
+There is also a difference between a company deciding what its own chatbot can do and a company deciding what other researchers should be allowed to build.
+
+Making AI cheaper to train is not necessarily the same as making AI more dangerous. A broad safety rule could block useful research that presents much less risk.
+
+A related Hacker News title reports that Opus 5.5 refused to help a user with programming work related to biology.
+
+However, we only have the title of that story. Without the original post, we cannot confirm what the user requested, why Claude refused, or how the model responded.
+
+These Anthropic stories all bring us back to the same questions.
+
+Who should decide where the limits on AI research belong? Who should check whether those limits are reasonable? And should the companies setting those limits follow the same rules themselves?
+
+The original Hacker News comments were not included in today's source material. The different arguments we have discussed are therefore possible points of view, rather than confirmed reactions from the Hacker News community.
+
+Moving on, let's look at another important question about AI: what happens when we can no longer trust what we read or see?
+
+At an AI meeting at Cornell University, programmer and writer Maciej Cegłowski discussed how AI could change society.
+
+Cegłowski runs Pinboard, a service for saving links. He believes AI could eventually take over much of the programming and writing work he currently does.
+
+He compares today's AI changes with the early days of the web.
+
+The web made it possible for people to find others with similar interests, no matter where they lived. It also made information much easier to find.
+
+He sees two similarly important changes coming from AI.
+
+The first is that good writing is no longer a reliable sign that someone spent time and effort producing it.
+
+In the past, receiving a long and carefully written letter usually meant that someone cared enough to spend time writing it.
+
+Today, AI can produce such a letter in seconds.
+
+Local government officials at the Cornell meeting said they were already receiving large numbers of AI-written letters, public comments, and even lawsuits.
+
+These documents take very little time to create, but public workers still need time to read and respond to them.
+
+The second major change is the loss of trust in pictures and videos.
+
+As AI-generated media improves, telling real images from fake ones may become extremely difficult.
+
+Cegłowski suggests that people may eventually place more trust in people they know than in the information they see online.
+
+He also noticed an interesting difference between people attending the meeting.
+
+Those who used AI for programming or working with data were more likely to see it as a major technological change.
+
+People who mainly saw AI through students' schoolwork were often less sure about its value.
+
+Cegłowski also makes an important point about the AI business.
+
+AI can be genuinely useful even if the companies building it are spending money at a rate they cannot continue.
+
+He wishes the meeting had spent more time discussing AI systems that could someday match or exceed human abilities across many tasks.
+
+But his main concern is more immediate.
+
+How can society benefit from AI without making it harder for schools, courts, and government offices to do their jobs?
+
+Now, let's move away from AI policy and look at a fascinating story about programming.
+
+What does source code sound like to a blind programmer? And how does that programmer picture code in their mind?
+
+A blind developer named Quin explains this in a personal blog post.
+
+The article began after someone on Lobsters asked about Quin's programming setup, following a rewrite of the Paperback application in Rust.
+
+On Windows, Quin uses a popular screen reader called NVDA.
+
+The interesting part is the speed.
+
+Quin listens to the screen reader at around 910 words per minute.
+
+At that speed, most people would find the speech extremely difficult to understand.
+
+Quin also tells the screen reader to skip many punctuation marks.
+
+For example, when reading a familiar line of code, Quin does not need to hear every opening and closing round bracket. Their mind fills in the missing details.
+
+When necessary, they can ask the screen reader to read the line one character at a time.
+
+Curly brackets, however, are important enough to read aloud because they mark the beginning and end of code blocks.
+
+NVDA also uses sound to communicate indentation, which tells programmers how far a line begins from the left side of the screen.
+
+The farther a line begins from the left, the higher the note NVDA plays.
+
+That note plays at the same time as the speech, allowing Quin to understand the structure of the code while listening to its content.
+
+When Quin imagines code, they do not picture ordinary letters on a screen.
+
+Instead, they picture braille.
+
+Traditional six-dot braille has only 64 possible patterns. This means that a pattern can have different meanings depending on the characters around it.
+
+For numbers and mathematical signs such as plus, Quin imagines the braille system they learned for mathematics.
+
+For brackets, they use another braille system that provides clear signs for opening and closing brackets.
+
+Quin also has a surprisingly simple development setup.
+
+They prefer basic text editors without automatic code completion. To find files and specific lines, they use ripgrep, a fast command-line search tool.
+
+The article includes an example of a C++ bug.
+
+A tab continued to hold a reference to a document after that document had already been removed from memory.
+
+The screen reader correctly announced the closing bracket where the problem happened, but the bug still made its way into the application.
+
+It is a useful reminder that hearing or seeing every character does not guarantee that a programmer will notice every problem.
+
+Quin's story shows how programming is really about understanding information and building a mental picture of a system.
+
+That mental picture does not need to look like a traditional computer screen.
+
+Our next technical story is particularly interesting for podcast producers.
+
+FLAME is a modified version of LAME, the well-known tool for creating MP3 audio files.
+
+It is built into Forecast, a tool designed for podcast production.
+
+The goal of FLAME is simple: produce smaller MP3 files while keeping the audio quality high.
+
+Unlike switching to a new audio format, FLAME produces standard MP3 files. Listeners do not need to install a new player or change their podcast apps.
+
+According to the project's tests, FLAME at 96 kilobits per second provides roughly the same audio quality as regular LAME at 128 kilobits per second.
+
+That means files can be about 25 percent smaller.
+
+The project also claims that most listeners may not notice a difference even at 80 kilobits per second.
+
+Podcasts containing mainly speech, with very little stereo music, may be able to use just 64 kilobits per second.
+
+FLAME achieves this by looking ahead at the audio.
+
+When the sound is simple, it uses less space to store it. It can then use that saved space for more difficult sounds, such as the beginning of a song.
+
+It also handles stereo audio more carefully.
+
+When the left and right audio channels contain almost the same information, FLAME can spend more of its available space on the voice in the middle.
+
+The developers tested 271 audio clips.
+
+Their main results suggest that FLAME brings MP3 quality closer to the modern Opus audio format, although Opus still performs better at the same data rates.
+
+There is an important detail here. These quality scores came from computer-based tests, rather than listening tests involving real people.
+
+FLAME was also faster than regular LAME in stereo audio tests conducted on a Mac.
+
+And here is another interesting detail: according to the project, AI was responsible for writing the software changes and most of the technical notes.
+
+For podcast producers, FLAME could offer a useful balance between audio quality, smaller downloads, and support for existing devices.
+
+Next, let's talk about a different kind of internet project: a Wikipedia for New York City.
+
+A writer who runs video game wikis wants to create a community website covering the small details that make a city feel like home.
+
+The idea comes from a successful experiment in Davis, a college town in California.
+
+DavisWiki was started by students in 2004.
+
+According to the writer, at its most popular point, around seven out of ten people in Davis used the website regularly.
+
+Around one in four contributed something to it.
+
+The website eventually grew to approximately 15,000 pages.
+
+People wrote about bird watching, good places for a date, and even puddles that seemed to never dry up.
+
+There was also a page about a turkey that frightened people in the downtown area.
+
+The online community became a real-world community, too. Members organized barbecues, concerts, and other events.
+
+The writer believes one reason local wikis work is that ordinary people have knowledge worth sharing.
+
+On Wikipedia, many major subjects already have detailed articles. Smaller local stories may not meet Wikipedia's rules for what deserves a page.
+
+But a city wiki is different.
+
+You might know where to find a public drinking fountain, a useful subway shortcut, or a small music space where local bands perform.
+
+These details may be unimportant to the rest of the world, but they can be extremely valuable to your neighbors.
+
+The article also mentions an example from Austin, Texas, where around 25 people worked together to create a restaurant map based on where the restaurants got their food.
+
+This kind of information could easily disappear inside old Reddit discussions.
+
+A wiki gives people a permanent place to collect, organize, update, and discover it.
+
+The writer plans to spend 2027 building a New York City wiki together with local residents.
+
+The hope is to create an internet experience that feels more like getting to know your neighbors and less like endlessly scrolling through a social media feed.
+
+It is a refreshing idea at a time when so much online content is created for a global audience.
+
+Sometimes, the most useful information is about what is happening just around the corner.
+
+Our next story brings together computer hardware, history, and traditional art.
+
+Marilou Schultz, a Diné weaver, has created a bright wool rug showing the internal design of a computer chip.
+
+The chip is the LM100, introduced in 1967.
+
+It was the first single-chip device designed to keep electrical voltage steady.
+
+Schultz learned to weave as a child in Arizona.
+
+Back in 1994, Intel asked her to create a woven picture of its famous Pentium processor.
+
+Her latest LM100 design was made using a tall wooden loom and fine wool thread.
+
+The entire project took a couple of months, including the time needed to color the wool.
+
+Although the rug appears red in photographs, Schultz says its actual color is bright pink.
+
+One particularly beautiful detail is the way she represents crossing electrical lines.
+
+When black and white lines cross, she switches to gray thread, creating the appearance that one line passes over the other.
+
+The writer examining the rug opened the LM100's metal case to compare the woven design with the actual silicon chip.
+
+Eight black squares on the rug represent the points where extremely thin gold wires connect the chip to its external pins.
+
+These wires are thinner than a human hair.
+
+They also connect the artwork to an important part of computer manufacturing history.
+
+Diné women performed this kind of detailed work under microscopes at a chip factory in New Mexico.
+
+Before the LM100, keeping voltage stable required many separate electronic parts.
+
+The LM100 replaced most of those parts with a single chip, making electronic circuits simpler and cheaper.
+
+Its basic idea works a little like a balance scale.
+
+The chip checks the output voltage against a fixed value and makes corrections when the voltage becomes too high or too low.
+
+The LM100 contains only 12 transistors.
+
+That makes it possible to identify individual electronic parts in Schultz's rug.
+
+By comparison, the original Pentium processor contained 3.3 million transistors.
+
+Her Pentium rug therefore represents entire groups of electronic parts rather than individual transistors.
+
+This project is a wonderful combination of electronics and traditional craft. It also reminds us how much human skill went into the early history of chip manufacturing.
+
+Finally, we have a medical story that sounds almost like science fiction.
+
+Researchers in Amsterdam have studied an unusual case of a woman whose body appeared to enter a state similar to hibernation during winter.
+
+Many animals hibernate to survive cold weather.
+
+Their bodies slow down, their temperature falls, and they use less energy when food is difficult to find.
+
+Humans do not normally hibernate.
+
+However, for more than 30 years, this woman experienced repeated periods of unusually low body temperature and reduced activity during winter.
+
+Her body temperature sometimes fell to just 31 degrees Celsius, or approximately 88 degrees Fahrenheit.
+
+For most humans, a body temperature that low can be life-threatening.
+
+Remarkably, she recovered from these periods without lasting health problems.
+
+She died at the age of 57 from a lung infection, which the article says was unrelated to her winter condition.
+
+After her death, researchers examined part of her brain that helps control body temperature.
+
+They discovered unusually low levels of a particular protein.
+
+Similar changes in this protein have been observed in animals that hibernate.
+
+The researchers are now studying her DNA to see whether a genetic change could explain the condition.
+
+This does not prove that humans can hibernate in the same way as other animals.
+
+It is one unusual medical case, and many questions remain unanswered.
+
+But understanding how the woman's body survived these periods could have important medical uses.
+
+For example, if doctors eventually discover a safe way to slow down the human body, they might be able to give critically ill patients more time to receive treatment.
+
+And that brings us to the end of today's episode.
+
+Today's stories covered some very different areas, but several of them share a common theme: how access to information shapes what people can achieve.
+
+Open research helps smaller teams explore new ideas. Accessible programming tools allow developers to work in different ways. Local wikis turn personal knowledge into a shared resource. And traditional artwork can help preserve the human history behind modern technology.
+
+Meanwhile, AI is forcing us to reconsider how we share information, how we trust it, and who gets to control the tools used to create it.
+
+These are questions that will become increasingly important as technology continues to develop.
+
+Thanks for listening to Hacker News Daily Podcast.
+
+Have a great day, and see you in the next episode.
