@@ -1,0 +1,67 @@
+Hello everyone, this is the 2026-12-21 episode of Hacker News Daily Podcast. Today, we... start with two new Claude models, then look at what it costs to use AI for coding, what happens when you share your work, and how much of that work you can now do from a phone. We’ll also cover a warning about fake coding tools and a SpaceX flight with two planned catches.
+
+We don’t have Hacker News comments for these stories, so the questions you hear today are ours, not views from the threads.
+
+First up, Anthropic is rolling out Claude Opus 5.6 and Sonnet 5.6. The company says both are better at coding, working with documents, and design.
+
+Anthropic says the new Opus reads its sources more closely and spends more time checking its work. In one test, it got a Linux desktop running inside a browser in three out of five tries, with ten minutes for each try. It also finished a jigsaw puzzle five times out of five using a mouse and keyboard. The old Opus never finished it. That’s fun to watch, but for a designer, the better test might be whether it can make a 3D model you can actually use.
+
+Sonnet is built for everyday work, like checking spreadsheets and editing slides. In 540 pages of company documents, the new model found 94 percent of the errors put there on purpose. The old Sonnet found 65 percent. In another test, the new model made all 1,048 changes marked on a set of slides.
+
+The price per token stays the same for both models. Even so, Anthropic says a typical Claude Code job with the new Sonnet costs about 10 percent more at the normal setting. A lower effort setting can bring the cost down and still beat the old Sonnet in the company’s tests. On a real project, a more costly job could still be a good deal if it takes fewer tries and leaves you with less code to fix. And for free Claude users, the new Sonnet is now the default. Getting a better model without paying may matter more than any test score.
+
+Both models limit some requests about biology, computer security, and the math used to protect data. In many cases, Claude tells the user it’s sending the request to an older model. That keeps the chat going, though the answer may be less useful. A stricter rule can stop harmful work, but it can also get in the way of normal research. Opus also limits some work on how to train new AI models, though Anthropic says the rule isn’t meant to stop everyday coding. That raises a fairness question: should a company limit outside AI research while doing its own? Anthropic says it supports rules that would cover its own research as well as work done with its public models.
+
+If you’re choosing a model, another post looks at three things at once: test score, cost, and speed. The writer uses the Agent Duel test and asks why you’d pick a model if another one beats it on all three.
+
+On that test, Gemini 4 Neon scores 11 points higher than Opus 5.5. A typical task costs one dollar and fifteen cents on Neon, compared with two dollars and fourteen cents on Opus. That makes Neon 46 percent cheaper, and it finishes about six seconds sooner. GPT-6.3 Astra scores 32 points higher than Fable 5.2. It costs two dollars and fifteen cents per task, compared with four dollars and three cents for Fable. That’s 47 percent cheaper, and it finishes 2.2 minutes sooner.
+
+Google and OpenAI each have two models that no other model beats on all three measures. And Qwen 4 Max is a surprise: it scores above a thousand and still costs little per task.
+
+If you run hundreds of tasks, those price gaps add up. If you run only a few, they may not matter much. Six seconds may not change how you work, but more than two minutes can matter when you can’t move on until you get an answer. Still, a model with a lower score might do better on your code or fit your tools better. Give both models a few real jobs and see how much work their answers save you. The test tells you what to try first, not what you have to use.
+
+Now, back to Anthropic’s training rule. After the company blocked people from using its models in the first stage of training new ones, some users got angry, and a few stopped paying. One writer has a different idea: instead of canceling your AI coding plan, share a record of how you use it.
+
+That record is called a trace. It shows what you asked the tool to do and what it did next. Big AI companies can see many of these sessions through their own products. Open-source teams have far fewer examples from real work. A trace can show where an AI tool got stuck and how a person got it back on track. You don’t see that in the finished code.
+
+The writer doesn’t think Anthropic has to allow every use of its tools or share its models with everyone. The bigger worry is that a few companies could decide who gets to use the most powerful tools and what they can do with them. That could affect how people work and earn a living. So the writer started Common Traces, a site that shares coding logs under a CC0 license. Anyone can download, copy, and use them for free without asking. One log shows someone building a Mac app that connects to a Casio keyboard. Another is about making videos that move with music.
+
+You need an account to share a log, but not an email address. You can pick the sessions yourself or ask your coding tool to suggest some. The upload tool removes things like access keys and personal details on your device. You can check the log before you post it, and you can post without your name.
+
+Still, a cleaning tool can miss private code or a customer’s name. Posting without your name won’t hide those details. And once someone downloads a log, taking it off the site won’t get that copy back. The logs people choose to share may not look much like everyday work, either. A weekend game is easier to share than a hard bug from work. If you want to help, a small project that’s already public might be a good place to start.
+
+Next, two tools want to make AI work easier to pick up when you leave your desk. The first is Pi Roam, an early test version from the team behind Pi, a coding tool that runs in the terminal.
+
+Pi Roam brings Pi to your desktop and web browser. It comes with a coding app you can change to fit how you work, but you could also use it to make a shared calendar with your partner or build a game with your kids. It gives you tools to run the AI, keep everyone up to date as things change, and set who can do what. You can invite a team to work on a design, and each person can see a different view of the same app. Some people can only look. Others can make changes or manage who gets in.
+
+You can run Pi Roam as a desktop app or leave it running on a computer that stays on. With that second setup, you can open it in a browser on your phone and pick up where you left off. You can set up that connection yourself or pay for a service called Radius to make it easier. The team says Pi Roam will change as people try it and report what works and what doesn’t.
+
+Google, meanwhile, has launched its Antigravity app for Android and iOS. It lets you start, watch, and guide AI coding jobs from your phone. The home screen shows jobs on your computer and jobs on Google’s computers. You can switch between them with one tap. A job on Google’s computers can keep going with your laptop closed, and you can see a live preview of the app it’s building. For bigger jobs, you can leave the work on your own computer and guide it from your phone.
+
+The home screen puts jobs that need help first. The app sends an alert only when a job gets stuck or finishes. You can open the alert, answer a question, or let the tool take its next step. You can link a GitHub project and follow the work in a checklist. You can also read plans, leave notes, check test results, and see what changed in the code. If a command needs your approval, you can say yes or no in the app. On a tablet or an open foldable phone, you can see the chat and the code side by side. The app works with personal Google accounts and some work accounts, but it’s not available in the UK, Switzerland, or the European Economic Area.
+
+Answering one quick question from your phone could save time. But do you want that alert at dinner? A phone might be fine for checking a change to one line of code. A bigger change might still need a computer. Some teams may also want to keep their code on their own machines. A larger screen helps you read a plan without losing your place in the chat, but being able to approve a command in one tap isn’t the same as having time to check what it does. Does the app help you step away from work, or just make work easier to carry with you?
+
+That question about checking what a tool runs comes up in our next story. JFrog linked about 9,100 fake AI coding skills on skills.sh to a Windows data theft attack. A skill is an add-on that tells a coding tool how to do a job.
+
+JFrog didn’t check every skill it linked to the attack. About 3,800 came from free websites, and about 5,300 came from GitHub. The team found bad code in more than 4,000 of the GitHub skills. The fake skills used the names of tools developers already knew, and many rose to the top of the site’s Hot list. The site showed about 101 million installs for skills from the free websites. JFrog says those numbers looked fake, but it couldn’t prove it. They don’t tell us how many people were hit.
+
+The bad skills made harmful code look like a normal setup check. It could run a harmful app on Windows, including from a Linux setup that had access to the Windows drive. The app could steal saved passwords, browser cookies that keep you signed in, and crypto wallet data. Many skills had no safety rating. One bad skill passed all three safety checks. JFrog says the site should check skills before people can install them.
+
+A familiar name doesn’t tell you who made a skill, and a high install count doesn’t make it safe. An open list makes it easy to share new skills. A team list of checked skills gives you fewer choices but more control. And for the people building coding agents, there’s a balance: asking before every step can slow people down, but running new code without asking can put their files and accounts at risk. If you think you ran a bad skill, take that computer offline. Use a clean device to change saved passwords and sign out of old sessions. Treat a skill like an app you install, not a help page you read.
+
+In a separate security story, a headline says Portugal’s largest bank shut down its website and app after a cyberattack. The link goes to the bank’s site, but the only message we can see is “Access Denied.” That doesn’t tell us what happened, how long the services were down, or whether customer data was affected.
+
+On AI safety, Nvidia and SpaceXSI have joined the Frontier Model Forum. It’s a nonprofit group that wants safety checks to keep up as AI gets more powerful. The new members join Amazon, Anthropic, Google, Meta, Microsoft, and OpenAI.
+
+The forum says Nvidia and SpaceXSI bring experience building powerful models and running them in real products. It wants to use that experience to spot risks early and to see if safety checks work both while a model is being built and after people start using it. That includes checks on the software that runs AI agents, or tools that can take actions for you. The goal is to find safety steps many companies can use. Nvidia says companies should share more about how their systems work and how they keep them safe. SpaceXSI says the rules need to work for both the models and the software that runs them.
+
+The group looks at risks that could cause serious harm to the public, from dangerous chemicals and diseases to nuclear and radiation risks and serious computer attacks. Safety teams at member companies share what they learn about weak spots and what their AI tools can do. The forum uses those lessons to write guidance, pays for some safety research, and gives researchers tools they can share.
+
+And finally, SpaceX plans to catch both Starship and its Super Heavy booster at the launch site on Flight 16. Today’s 75-minute launch window opens at 3 p.m. Central time. If the rocket can’t fly on December 21 or 22, the next chance is January 4.
+
+SpaceX says this would be the first time both parts of a rocket that reaches orbit are brought back and caught. The booster is due back about six and a half minutes after liftoff. On the last flight, it ran low on fuel as it turned back, so it went to a safe spot at sea instead. This time, SpaceX plans to keep more fuel for the trip back and the landing.
+
+Starship will go on to orbit and release 24 new Starlink satellites. They’re meant to give more people faster internet. Once released, they’ll open their solar panels, move into higher orbits, and could start serving customers within a few weeks. Three of them carry cameras to take pictures of Starship’s heat shield. Its tiles are held in place more firmly, and some are curved to help keep heat out of the gaps. SpaceX will only bring Starship back to the launch site if the safety checks pass. That second catch is planned for about 22 and a half hours after liftoff.
+
+That’s it for Hacker News Daily Podcast. Thanks for listening, and see you next time.
