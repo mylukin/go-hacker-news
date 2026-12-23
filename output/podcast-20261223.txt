@@ -1,0 +1,83 @@
+Hello everyone, this is the 2026-12-23 episode of Hacker News Daily Podcast. Today, we...
+
+We start with a font that acts like a small Unix system. Then we open up a chip that plays Christmas songs, look at how safe Rust did against CUDA, and ask what still slows a software team down when AI can write the code.
+
+First up: Shellvetica. Pick this font in a text editor, and you can run simple commands right where you type. The whole thing fits in one font file, and the demo page uses no JavaScript.
+
+The trick is a TrueType feature called shaping. It normally changes how letters look when they sit next to each other. Shellvetica uses it to show the results of your commands instead. To try it, install the font and select it in your editor. Start a command with a dollar sign. To run it, type a space and then a backslash. The Enter key won’t do it. Start with help to see what’s there.
+
+You can use grep to find lines that match, cut to pick out parts of a line, and ed to change text. Files and folders even follow Unix rules about who can use them. The demo video shows it running in Apple Pages. Some browsers can run it too, though Safari may have trouble, and some features may not work on Windows. If you go past about 20 lines, your editor may run out of memory. If that happens, try deleting a few commands. We don’t have the Hacker News comments for this one.
+
+From a Unix system in a font to three Christmas songs on a chip less than two millimeters wide. Ken Shirriff opened up the UM66T, a chip from the 1980s made for toys and greeting cards. This version plays “Jingle Bells,” “Santa Claus Is Coming to Town,” and “We Wish You a Merry Christmas.” It has just three pins and needs only a battery and a speaker to play.
+
+Under the microscope, Shirriff found simple circuits, not a tiny computer running a program. The chip has room for just 64 notes. Each note takes six bits: four say which note to play, and two say how long to play it. You can see the first three notes of “Jingle Bells” right in the wiring: two short E notes and one long E.
+
+To make a sound, the chip runs through a set pattern of bits over and over. A short trip through the pattern makes a high sound. A long trip makes a low one. That saves space, but some notes sound a little off-key. The chip also makes its own beat, so the tune changes speed when the battery voltage changes. There’s a test mode that plays the songs 512 times faster than normal. And to sell a version with different songs, the maker could change just one layer of wiring. The article links to an older Hacker News thread, but we don’t have those comments here.
+
+Next, Issue 10 of Paged Out! is out. It’s a free, 80-page tech magazine for December 2026, with short pieces on code, old game consoles, robots, and lessons from open source.
+
+One piece uses a photo of a dog and some pancakes to show how a little math can make an image file smaller. Another finds that 12 of the 36 possible dice rolls can never happen in the Sega Genesis version of Monopoly. In that game, five and eight both come up more often than seven.
+
+A short C demo shows how a program can make and run new code while it’s already running. A tool that reads RISC-V code was about seven times as fast as LLVM in one test, though LLVM is built to do more jobs. A Rust game engine cut its web build from 5 megabytes to 494 kilobytes, in part by leaving out the editor and taking out data the browser didn’t need. In another test, 64 low-cost AI models had to work out pixel colors without a calculator. Ten got every pixel right on the first try. And one open-source worker explains why fixing real problems with other people taught him things he couldn’t learn from books alone.
+
+The editor also has a new rule for Issue 11. Writers must write every word of their first draft. After the editors approve it, writers can use AI to make small changes to the wording. They’ll also be asked to let the team check their work with AI detectors. The old rule left people unsure about things like AI translation or using AI to turn notes into an article. Now the editors will have a first draft to compare with later changes, even though the detectors can still make mistakes. We don’t have reader comments on the issue.
+
+Staying with Rust, VectorWare says safe Rust beat a hand-tuned CUDA library by 4 to 18 percent across five NVIDIA GPU models. The test used Smith–Waterman, a method for finding similar parts in proteins or DNA.
+
+VectorWare lets Rust code use the same tools on a GPU as it does on a CPU. Each Rust thread runs on a group of 32 GPU lanes. A feature called portable SIMD gives those lanes work to do at the same time. The goal is to keep the lanes busy without making threads wait for each other.
+
+In one test, the same Rust code drew a Mandelbrot image about ten times faster on the GPU than on the CPU. But the BLAKE3 hash library was slower on the GPU at first. After the team changed how it split up the work and read the data, it ran 3.3 times as fast on the GPU as on the CPU.
+
+For the CUDA test, the team started with a Rust library called Hyalite. They added portable SIMD and borrowed the CUDA library’s way of searching many sequences at once. The new Rust code had no unsafe blocks and no GPU-only code. It used 6 to 14 percent less power on three of the GPUs. The same changes also made Hyalite more than three times as fast on the CPU.
+
+A few things are worth watching here. For a small team, keeping one version of the code might matter more than an 18 percent speed gain. A GPU expert might ask how much faster either version could still get. And since the Rust team borrowed a key idea from the CUDA library, this isn’t just a story about changing languages.
+
+The test timed the search, not the whole job. Would the lead hold up if you counted the time to load the data? Could the same approach help train or run AI models? Lower power use could matter a lot to teams that run these jobs all day. There’s also a catch if you use stable Rust: portable SIMD still needs the nightly version. Those are questions from the story, not comments from the Hacker News thread.
+
+Now, where should you run code from an AI agent? E2B compares Firecracker and gVisor, two ways to keep that code apart from the rest of the machine. The choice matters when an agent needs to install a tool, start a database, or build a Docker image.
+
+Firecracker gives each sandbox a small virtual machine with its own Linux kernel. The kernel helps programs use things like memory and files. With the right Linux setup, Docker and Docker Compose work without special changes. That’s useful if your agent picks different tools for different jobs.
+
+gVisor uses a program to handle requests that would normally go to Linux. It doesn’t cover every Linux feature, so some tools may need extra setup or may not work. If your agent uses the same tools every time, you can test them with gVisor before you choose. It also fits into Kubernetes and can run on cloud machines without KVM, a Linux feature that Firecracker normally needs.
+
+The article says gVisor supports NVIDIA GPUs, while Firecracker’s GPU support is still being tested. Both tools can save a running job and bring it back with its memory. E2B shows this with a counter that picks up where it left off. Firecracker can’t do that while a GPU is attached.
+
+Both tools offer more protection than a plain container, and both have had bugs that needed fixes. E2B favors Firecracker because it wants a full Linux machine for each agent and likes having the hardware help keep sandboxes apart. The gVisor team points out that virtual machines have parts that can have bugs, too. Hardware alone doesn’t tell you which tool is safer.
+
+Niteshift says virtual machines let its agents run the Docker setups its customers needed. Lark makes a similar point about testing customer tools that already run in Docker. Google Cloud Run shows why both choices can make sense: it uses gVisor in one setup and a small virtual machine in another for wider Linux support.
+
+Those views come from the article, not from Hacker News comments. The advice is simple: test what your agent actually uses, and time how long it takes to get the first result. A 125-millisecond Firecracker boot doesn’t tell you that.
+
+That brings us to Boris Cherny and what he calls the “software singularity.” His idea is that AI can build software faster than people can decide what to build next.
+
+Early programmers wrote instructions close to what the machine could read. Later, languages like Python let people say more with less code, so more people could build software. Cherny sees asking AI to write code in plain English as the next step. He points to tests where AI went from finishing tasks that would take a skilled person about 50 minutes to finishing tasks that would take 30 to 40 hours.
+
+Cherny says Claude now writes nearly all the code that makes it into Anthropic’s projects. But he also tells a story from his work on Claude Code. A bug made Claude forget things for two weeks, even though both people and AI had checked the code. When the team ran the review again with a newer model, it found the bug. For Cherny, that’s a sign the team needs better checks.
+
+He says one or two engineers can now take on work that once needed much bigger teams. His own team stopped making six-month plans after it finished one of those plans in a month. Now it spends more time deciding what to build and how to check that it works. Teams still need to agree on changes and make sure those changes work for users. In Cherny’s view, AI doesn’t have to be smarter than people for this shift to happen. It just has to build one idea before people decide on the next.
+
+We don’t have the Hacker News comments, but the post leaves some good questions. If a tiny team can build its own tools, will it fix problems that used to be too small to spend money on? Who keeps those tools working a year later? The share of code written by AI tells us who did less typing, but not what got better for users. How much time goes into reviews and fixes after that fast first version? And will cheaper software mean fewer developer jobs, or will people ask for so much more software that there’s more work to do? A tool can build a feature in an afternoon. It can’t make everyone agree that it’s the right feature.
+
+So what do people on Hacker News think of the companies making these tools? Adrian Krebs built a site to track that. He started with a question: How much had views about Anthropic changed?
+
+Krebs pulled Hacker News comments and used a tool called Jev to sort them. He checked about 100 comments by hand, and Jev agreed with him 92 percent of the time. The site gives companies and models separate scores. The company score looks at things like prices and how the business acts. The model score looks at how well commenters say the model works.
+
+To get a score, the site takes the share of positive comments and subtracts the share of negative ones. Comments that are neither still count toward the company’s total. The site doesn’t count mentions of Google or Meta by name alone, because many of those comments aren’t about AI.
+
+Anthropic went from minus seven in March 2026 to minus 34 in December, though December isn’t over yet. For model rankings, the site uses comments from the first 45 days after release. A separate chart shows how views change after launch. In its latest reading, 20 of 32 models scored lower than they did at launch. These are scores for what people said, not scores from tests of the models.
+
+We don’t have the Show HN thread itself, but the comments counted by the tool show some clear splits. OpenAI got more bad comments than good ones in December, while GPT-6.3 Astra got much more praise than criticism. Google had a negative company score, but Gemini 4 Neon did well. Even models from the same company got different reactions. Claude Opus 5.6 got more criticism than praise in its first few days. Claude Sonnet 5.6 got more praise than criticism, but that was based on just 23 comments.
+
+People also had plenty of good things to say about Mistral 5 and a recent DeepSeek model. But being able to download a model didn’t always mean people liked it. Meta’s Llama 4 got more criticism than praise. And opinions moved in both directions after launch: Gemini 4 Carbon gained ground, while Gemini 4 Argon lost it. You can like a model, be unhappy with the company behind it, and still change your mind later.
+
+There’s also a Hacker News headline that suggests a user thinks OpenAI is making its models less powerful, even with Daybreak. We only have the headline, not the post or the comments, so we can’t say what the claim is based on or how readers reacted.
+
+Away from AI for a moment, a University of Leeds study found no clear link between hard exercise and a higher risk of an uneven heartbeat in men. The condition is called atrial fibrillation, or AF. Earlier studies suggested that people who run or cycle a lot might be more likely to get it.
+
+The team followed 858 men who had never been told they had AF. Each had a small device placed under his skin to track his heartbeat and how much he moved. That meant the men didn’t have to remember how much they exercised. The team used the first 100 days to see how active each man usually was, then looked for times when AF lasted at least six minutes. Over three years, about one in four men had AF, but the men who exercised more were no more likely to get it.
+
+Here’s the surprise. Among the men who had AF, about half of the athletes felt symptoms, compared with just one in 20 of the other men. That could help explain why AF can seem more common in athletes. The team also found that men with a slower heartbeat at rest were more likely to get AF, though they don’t yet know why. The study only looked at men, so it can’t tell us whether the same is true for women. The researchers say exercise is good for your heart, but if you notice an uneven heartbeat, talk to your doctor. We don’t have the Hacker News discussion for this study.
+
+One last item. A paper claims a link between breaking a whole number into its factors and finding a stable outcome in a game. Factoring is one of the problems that helps keep RSA secure, so we won’t explain or check the proposed method here. The author says the proof came from years of talks with AI systems and math experts. He says he checked it, made it simpler, and plans to share a version that’s easier to read. No Hacker News comments were included with this item.
+
+That’s it for today. Thanks for listening to Hacker News Daily Podcast.
