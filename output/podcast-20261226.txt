@@ -1,0 +1,71 @@
+Hello everyone, this is the 2026-12-26 episode of Hacker News Daily Podcast. Today, we...
+
+We start with a question: how long does it take for an AI model you can run on a laptop to catch up with an older top model? According to Epoch AI, the average was about 11 months. But it depends on what you ask the model to do.
+
+The team looked at test scores going back to January 2024. It tracked new high scores for all models, then did the same for models you can download with fewer than 40 billion parameters. Parameters are the numbers a model learns during training. The team picked models small enough to run on a MacBook Pro with 48 gigabytes of memory.
+
+The gap grew from about six months at the start of the study to about 16 months at the end. On coding, science, and math tests, the best small models were only five to seven months behind. But on a test of what they knew without looking things up, they were about 28 months behind.
+
+The team tried three models on the same laptop. All three finished the coding test without calling an online AI service. The times ranged from about four to 16 minutes, but that was for just one task. The team also tried making model files smaller so they would use less memory. In the few tests it ran, smaller files often gave nearly the same results.
+
+That MacBook cost about 3,300 dollars, so this doesn't mean any laptop can run these models. Still, if the trend holds, Epoch AI expects a laptop model to match Claude Fable 5's overall test score around the middle of 2027.
+
+That brings us to a bigger question about AI: does more computing power mean we can cure most diseases in the next five to ten years? Aaron Feller argues that more power alone won't get us there. He's pushing back on a prediction from AI leaders Dario Amodei and Demis Hassabis.
+
+Feller starts with Rich Sutton's “Bitter Lesson.” The idea is that AI systems that learn with more computing power tend to beat systems built around rules chosen by experts. Think of Go. The rules are clear, and a computer can play millions of games against itself. In biology, we don't even know what many human genes do. Of the roughly 20,000 genes that carry instructions for making proteins, scientists have focused much of their work on about 2,000.
+
+A drug can look good in a lab dish and still fail inside a cell. Two labs can run the same test and get different results. And when there isn't much data, a bigger model can learn the mistakes in that data instead of learning how a cell works. AI can make computer simulations faster, but it can't fix what those simulations get wrong. That's why Feller says models should still use what we already know about how molecules behave.
+
+He points to AlphaFold as a real success. AI can predict the shapes of many proteins, thanks in part to decades of lab work. But a protein's shape won't tell you whether a drug will help a patient. Tests in people still take time and cost a lot of money. AI can help, Feller says, but more chips can't take the place of better lab tests and better data.
+
+There's an example of what those early tests can and can't tell us in a report from Michigan Medicine. Researchers gave 42 healthy adults one dose each of a new pill called HOPO 14-1. It's meant to help the body get rid of certain radioactive metals after an accident or other emergency.
+
+No one had serious side effects. Some people had diarrhea, threw up, or had other stomach problems, mostly at higher doses. Those problems went away. The key point is that the team tested how well people handled the pill, not whether it removed radioactive metals from their bodies.
+
+Radioactive material can get into the body when someone breathes it in, swallows it, or gets it in a wound. Once inside, it can keep giving off radiation. The pill is designed to grab metals such as uranium and plutonium so the body can get rid of them. Older treatment usually has to be given through a vein or breathed in under medical care. A pill could be easier to give to many people in an emergency.
+
+In animal tests, the drug removed several radioactive metals even though very little of the drug reached the blood. It would be wrong to expose people to radioactive metals on purpose, so animal tests can help show whether the drug works, while tests in people check safety and help find the right dose. Next, the team plans to see how people handle taking the pill more than once.
+
+Now, a security update for anyone running Proxmox VE. StepSecurity reports that a flaw could let someone with access to one container's console take full control of the host. Proxmox released updates for five console bugs.
+
+The flaw is in spiceterm, the tool that runs the SPICE console for containers. It runs as root, with full control of the host. The part that draws the screen checked the window size, but the part that stores text missed that check. This could cause the tool to write outside the memory set aside for it. StepSecurity traced the missing check to a change made in 2013.
+
+The researcher who found the flaw showed that it could give root access on two test hosts. StepSecurity checked that the update stopped the memory error, but didn't try to run commands on a host. The article found no reports of real attacks when it came out.
+
+The risk is highest on shared servers where customers can open their own consoles. SPICE may still be available even if it isn't the default. On Proxmox VE 9, update both spiceterm and vncterm. A separate bug in vncterm can also give someone full control of the host. You don't need to restart the host for these two updates, but close any consoles that were already open. StepSecurity didn't find a fix for version 8 in the package list it checked, and it recommends moving to version 9.
+
+While we're talking about tools for running systems, here's Nami. It's a package manager for Linux and macOS that offers a simpler way to set up a computer than Nix. The idea is to write down the apps and settings you want in one file, then let Nami set them up.
+
+Nami is written in Rust and has its own language for setup files. It can install ready-to-run programs from nixpkgs without installing Nix or using the Nix language. It can also get apps from Flathub, Homebrew, and the Arch User Repository. If you ask for Python 3.12, it picks the latest update in the 3.12 series.
+
+That same file can give commands short names, pick your default editor, and turn on dark mode. Nami can keep files like your Git settings in one folder and link them to the places they belong. Each change saves a new version of your setup, so you can go back if an update causes trouble.
+
+A project can have its own file for tools, test commands, and services like a database. A lock file records the exact versions so the team can use the same tools. You can share your setup between computers through Git, and the desktop app edits the same files as the command line. Nami can also pack a Linux app and the files it needs into one file that can run on different Linux systems. It's still in alpha, so some features may not work yet.
+
+There are a few open questions. Is a single setup file easier for someone new to Nix? If your Nix setup already works, is a new language worth learning? Who checks the apps that come from all those different places? Can a team get the same tools on a Mac and a Linux laptop? And if you go back after a bad update, what exactly gets restored? Nami might replace several tools, or it might become one more to keep up to date. The project page shows how to install an app, but it doesn't show how long the same job takes in Nix. A useful test would be to set up the same small project with both and time them.
+
+Next, a website called Roughly Here tries to guess where you are without asking for GPS. It does that by timing replies from servers around the world.
+
+Nothing starts until you press a button. Your browser then sends small requests and times the replies. A signal can only travel so fast through a cable. A quick reply tells you the server can't be too far away. Put those distance limits together and you get an area where you might be. It's a rough guess, not a way to find your exact location.
+
+On the globe, a warm glow shows the best guess. A white ring shows the limit set by the fastest replies. Blue lines show cables under the sea, and brighter lines show paths your requests might take. You can turn the globe, zoom in, or tap a server to learn more.
+
+The site counts visits without cookies. The servers you contact can see your IP address, but they don't send it back to the page. If you choose to check the guess against GPS, a green dot shows where your device says you are. That GPS location stays on the page and isn't sent anywhere.
+
+From cables under the sea, let's go to radio stations that once went on air from ships. UK Pirate Radio is a website about British stations that went on air without a licence. It follows them from ships and sea forts in the 1960s to city rooftops and, later, online radio.
+
+You can look up stations by decade, area, or kind of music. In the 1970s, stations like Radio Invicta brought soul music to the air from land. In the 1980s, stations played soul, reggae, and house. The 1990s section is the biggest, with 567 stations and sounds like rave, jungle, and UK garage. The 2000s section follows the move from garage to grime. By the 2010s, Rinse had a licence and more stations were going online.
+
+London alone has 598 entries. An FM dial shows where 37 of those stations used to be on the dial. You can look up old recordings by station and year, many taped by listeners at home. The site also saves old forum chats about who was on air and what happened when officials showed up. Another page explains how radio teams sent sound from a room to an aerial on a roof.
+
+Not every date is certain. Radio Jackie North may have started the day after Christmas in 1976, but some accounts put its first show in 1977. If you worked at a station, or just taped a show at home on a Saturday night, the site asks you to send in your story.
+
+Finally, in northern Greece, archaeologists found a huge stone floor at Mieza, the ancient school where Aristotle taught Alexander the Great when Alexander was young.
+
+The floor is about 2,400 years old and covers 150 square meters. Thousands of small stones form a round picture inside a border. The border looks like one on a shield that belonged to Alexander's father, King Philip. At the center is a large white flower, with roses, lilies, and other flowers around it. Each corner shows a figure that's half woman and half flower. The artists used stones of different colors to show light and shade.
+
+A nearby royal palace has a floor with a similar design, but the one at Mieza is three times as big. The same person may have designed both, even if different teams laid the stones. The Mieza floor was in a large room where people ate and drank at important events. There was space for 24 couches along the walls. The team also found three other dining rooms with stone floors.
+
+A deep layer of earth and broken stone helped protect the big floor. The team has cleaned about half of it and plans to clean the rest next season.
+
+We don't have Hacker News comments for today's stories, so we'll leave the discussion there. Thanks for listening to Hacker News Daily Podcast. See you next time.
