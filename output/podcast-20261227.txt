@@ -1,0 +1,73 @@
+Hello everyone, this is the 2026-12-27 episode of Hacker News Daily Podcast. Today, we... start with a simple question: how can thousands of GPU threads read the same JSON file without getting confused by a comma?
+
+That’s the idea behind JSON Huang. In the first post, the author gives an example with two commas. The first is inside the text “hello, world.” The second separates that text from a number. You might think you can tell them apart by counting quote marks. But a backslash can make a quote mark part of the text instead of the end of it.
+
+So the parser tracks three states: outside a string, inside a string, and inside a string just after a backslash that changes how the next byte is read. Each GPU thread takes one byte and works out what that byte would do in all three states. The GPU then joins those little rules in the same order as the bytes. It can change how it groups the rules without changing the answer. That means it can use a tree to join many groups at once.
+
+This is called a prefix scan. It gives each thread a rule for what all the earlier bytes do together. Since the file starts outside a string, the thread can now tell whether its byte is inside one. The author uses a Rust library called pleasant to write these steps. Later steps find numbers and brackets, work out which parts sit inside other parts, and put them in a flat list. The parser also checks that the file follows the rules of JSON.
+
+The author says Hacker News readers asked how this compares with simdjson, a fast parser that runs on the CPU. There are no test results yet, but the author wants to measure both speed and energy use. Will the GPU help with small files or only big ones? How much time will it take to copy the file over? The answer might be different if the data is already on the GPU and the next step runs there too. And even if the CPU wins on JSON, the same trick might help with other jobs that read text.
+
+That comparison is the one reader question we have from the posts. We don’t have the Hacker News comment threads, so the other questions in this episode are ours, not a report on what readers said.
+
+From reading files, let’s move to a tool that knows when to forget things. The author of dice-nine found a link between how a compiler lets go of a value and an area of math called arithmetic tensor geometry. That math plays a part in some recent proofs from OpenAI.
+
+Dice-nine works out the odds of different results in a game. Say you roll a six-sided die and a four-sided die together 100 times and add up the rolls. There are 24 possible results for each pair of dice, so checking every possible series would take far too long. Instead, the tool groups runs with the same total. Once it adds a roll to the total, it can forget the roll itself. The order of the code matters, too. Three coin flips have eight possible results, but if the tool first checks whether the first two coins match, it never has to hold more than four results at once.
+
+Now put those three coins at the corners of a triangle. Picture a line moving across it. You flip each coin when the line reaches it, and you keep only the information you’ll still need on the other side. Think of it as paying rent on every bit of memory for as long as you keep it. For a triangle with sides of length one, the average rent across all directions is about 0.95 bit-seconds. The author found the formula on page 92 of the OpenAI paper. The exact answer is three divided by pi. That’s because the average width of the triangle is the distance around it divided by pi.
+
+There’s one more twist. To avoid huge numbers, dice-nine does its sums several times and keeps only the remainders after dividing by different prime numbers. With some primes, two results that usually depend on each other can act as if they don’t. The author thinks that may be part of what makes the idea interesting to people who study numbers. For compiler writers, there’s a practical question too: how often could a small change in order cut memory use in half? And for game developers, how many cases can you skip without changing the odds?
+
+Next, Asahi Linux has an update on bringing Linux to Macs with Apple’s M-series chips. In its Linux 7.4 report, the team says it sent in code that lets M5 Macs start up and show the Linux penguins. That’s an early step, not a sign that you should buy an M5 Mac to run Linux just yet.
+
+On M1 and M2 Macs, the speakers can now play at up to 96 kilohertz. That often means less work to get the audio ready. But the higher rate made the program that protects the speakers crash on two M1 MacBook models. The team found that a sound chip was sending and reading data at the same time. Linux 7.4 fixes the timing. The bug had been there for years, but it didn’t cause trouble until the team turned up the speed.
+
+A chip called MSR can now change the size and colors of a video for the screen. That saves the graphics chip from doing the work, even when the player controls cover part of the video. The team says battery life got much better on most supported Macs this year, but it doesn’t say how many extra minutes this video change saves.
+
+The trackpad is also better at telling a real click from a touch of your palm. It already knew more than Linux was using, and the new driver opens the door to choosing how hard you have to press to click. If you type all day, fewer surprise clicks might be the best part of the update. If you develop on an M3 Mac, it might be the news that Linux can now use the Mac’s hardware to run virtual machines faster.
+
+Now let’s look at what it takes to make AI chips in the first place. Luukas Heydemann at Epoch AI estimates that Nvidia’s top AI chips used six to nine percent of the world’s EUV chip-printing capacity in 2026. That’s up from about one percent in 2023.
+
+Only one company makes EUV machines: ASML, in the Netherlands. The machines use a special kind of light to print tiny patterns on thin discs of silicon. Each pass through a machine counts as one exposure. Epoch AI estimates that Nvidia’s chips needed about 700,000 exposures in 2023 and nearly 13 million in 2026. The world’s capacity roughly doubled in that time, but Nvidia’s needs grew much faster.
+
+Fast memory explains about 60 percent of that jump. Newer chips carry more of it, and more of that memory is made with EUV. But it depends on who makes the memory. Samsung uses EUV for it, while Micron doesn’t. So two Nvidia chips of the same model can need very different amounts of machine time.
+
+Epoch AI used sales figures and estimated how many passes each kind of chip needed. Some of the 2026 figures use sales forecasts, because the printing happens months before the chips are sold. The study leaves out other companies’ AI chips and parts like network chips. If Nvidia keeps taking a bigger share, how many AI chips it can make will depend more on how fast factories can add EUV capacity.
+
+Those chips cost money well before an AI project brings in cash. And that takes us to a Financial Times headline: the cost of protecting investors against losses on AI-related debt has hit a record high. We could see the headline, but not the full report.
+
+Here’s how that protection works. An investor lends money to a company and pays a fee to guard against a loss. If the company fails to make its payments, the seller of the protection can help cover the loss. The fee can go up because investors are more worried about being paid back, or because more people want protection at the same time. Neither means a company has already missed a payment.
+
+For an AI project, the question is how soon it can start making money after paying for chips, buildings, and power. But the headline doesn’t tell us what drove the fee up, which companies are involved, or how far back the record goes.
+
+What happens when the tools themselves are in the hands of a few companies? Josh Strange says powerful AI tools could help one person do a job that once took a big team. But he worries that the companies behind those tools are making it harder for small teams to compete.
+
+In high school, Strange built a small version of Facebook to see how it worked. Big companies had more money, but he could still learn and build with the same kinds of tools. AI gave him that feeling again: he could make a short request and the tool could do many steps on its own. Now, he says, some tools refuse to help people build new AI models or even fix bugs in their own code.
+
+The companies say the limits are about safety. Strange thinks they also make it harder for others to compete. He compares it to a chip maker turning off your computer when you try to design a chip. He notes that some partners get models with fewer limits, and he worries that only a few big companies and governments will get to use the best ones.
+
+He also compares AI tools to app stores that decide what can run on your phone. And he brings up cameras that track cars. Those cameras can help solve a serious crime, he says, but people have also used them to follow others. In the same way, he worries AI tools could be used to watch people or stop them from asking hard questions. His best hope is for open models that people can download and run on their own.
+
+A quick security news note: a paper titled “New Collision Attacks on SHA-512” appeared on Hacker News. The link showed an access block instead of the paper. The site said it had blocked automated requests that didn’t follow its rules. A collision is when two different inputs give the same result from a hash function. The title alone doesn’t tell us whether the result is about full SHA-512 or a simpler research version, so we can’t say what it means for real systems.
+
+Next, a team at the University of Geneva is testing a way to look for cancer in the colon or rectum using a stool sample. In the study, a computer model caught 90 out of every 100 cancer cases by looking at gut bacteria.
+
+Finding this cancer early can make it easier to treat. But a colonoscopy can be costly and uncomfortable, so some people put it off. The team wanted to make that first check easier. Scientists already knew that people with this cancer often have different gut bacteria. The trouble is that even bacteria of the same kind can act in different ways. The team looked at smaller groups within each kind and used machine learning to find patterns linked to cancer. The model needed only the stool sample to make its call.
+
+The article gives a rate of 94 out of 100 for colonoscopy, but those two numbers don’t show that the tests work equally well. The idea is to use the stool test first, then check a result that points to cancer with a colonoscopy. A planned trial will look at how early the test can find cancer and which unusual growths it can spot. The team hopes the same method could one day help check for other diseases.
+
+The big question is how well the test works in people who feel fine and are getting a routine check. The 90 percent figure tells us how many cancer cases it caught, not how often it raised a false alarm. Those alarms can lead to extra colonoscopies. And a colonoscopy can find and remove some growths before they turn into cancer. It’s not yet clear how well this test can spot those growths, or what it would cost next to stool tests people can already get. The promise is an easier first check, not a reason to skip a colonoscopy your doctor recommends.
+
+Now, from very large AI projects to very small apps. Tinyapps.org started with one rule of thumb: could the program fit on a single 1.44-megabyte floppy disk? The old list is still there, and most of its programs are for Windows.
+
+The site has eight groups. You’ll find tools for text, pictures, and files, as well as tools for connecting computers to a network or managing your own computer. There’s an Other group, a Mac page, and even software for Palm OS, which ran on computers you could hold in one hand. If you know a program’s name, use the search box. For a first visit, the site points you to its page of common questions. These days, the owner mostly uses it as a tech blog and a place to keep documents, with new posts from time to time.
+
+Would you still try to fit a file-renaming tool on a floppy? A small download can make a real difference on a slow connection. But say first-time users need a guide with pictures. Would you drop the pictures to save space, or let the app grow a little? And what’s the smallest program you still use every day?
+
+Finally, a note for anyone heading to Hamburg. The 40th Chaos Communication Congress, called Model Citizens, starts today. The event page lists December 27 to 30 at Hamburg Messe.
+
+For official news, start with the main info pages. The event blog also has news about other events, and the online map gets updated as things change. The main stage schedule is called the Fahrplan. The full schedule also has meetups and parties run by the community. You can join a meetup, set up your own, or give a five-minute talk if you have a quick idea to share. Past talks are in the Congress video archive.
+
+You can also sign up to help as a volunteer. There’s a chat for talking to the teams and other people going, and an event hub for finding groups, projects, and events. The site explains how to get around the venue and who to ask about access needs. It also shares rules for making people feel welcome and tells you where to get help if you’re hurt or treated unfairly.
+
+That’s it for Hacker News Daily Podcast. Thanks for listening, and see you next time.
