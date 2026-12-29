@@ -1,0 +1,69 @@
+Hello everyone, this is the 2026-12-29 episode of Hacker News Daily Podcast. Today, we...
+
+We start with two Linux bugs. One shows how a small mistake can sit in old code for years before other changes make it dangerous. Then we’ll look at a break-in at a Google AI test system, two ways to build smaller chatbots, and what a new map can tell us about solar power in the United States.
+
+First, Wakefield reports a bug in glibc, a library that many Linux programs use. On some systems, a person who already has local access can use the bug to become root without a password. That gives them full control of the machine.
+
+The story goes back to 1999, when glibc added a setting that changes how programs show text. Programs with special system rights should not have trusted that setting, but glibc let it through. In some cases, a translated error message could lose the mark that tells the program where the text ends. The program could then read past the end. Two changes in 2020, both meant to fix other problems, made that old mistake much more serious.
+
+Wakefield confirmed the bug on several Linux systems, including Debian, Ubuntu, Fedora, and Arch. But not every setup was affected. Alpine uses a different library, and many small Linux images leave out translations. The fix removes the setting when a program with special rights starts. If the setting comes back while the program is running, glibc ignores it. Wakefield says the fix went out on December 8. The advice is simple: use your Linux system’s package manager to update glibc.
+
+The report also points to an older Hacker News thread about a different glibc text bug. One reader asked whether it could affect programs with special rights. A glibc maintainer said none of the normal language settings used the text format in question. Wakefield’s report adds an important point: a user setting can change the format a program would normally use.
+
+That leaves a few questions. What other settings do powerful programs trust but not need? How quickly can system admins get a fix onto every machine? If you build small Linux images, which extra packages do you ship, and why? And if you review code, how do you spot a risk that only appears when changes made years apart come together?
+
+The second Linux story comes from Openwall. It’s about a network bug called ConfusedTCP. The post says it can crash a Linux server from far away, without a login, even on a default setup.
+
+The bug affects servers that support both IPv4 and IPv6. Those are two sets of rules for sending data over a network. Linux can mix up the information it uses to decide where to send traffic. That can make it read past the end of a block of data and change memory it should leave alone.
+
+The author reports crashing a test server set up like one in real use. In a separate lab test, the author got the server to run code of their choice. But a security feature was off in that test, so it did not show that the same thing could happen on a default setup.
+
+The post says the memory problem goes back to Linux 3.6. It lists fixes in versions 7.4, 7.3.11, and 6.18.71. The older 6.12, 6.6, and 6.1 series did not yet have fixes when the post was written. If you run a Linux server, check your provider’s update notes. The post also lists temporary ways to lower the risk. One can slow or stop some connections, the changes do not last after a restart, and some containers may need to be handled separately.
+
+Now to Google. The company says someone broke into a cloud system it used to test Gemini models on December 24 and 25. That test system was separate from the systems that run Google’s products.
+
+Google says the attacker took advantage of a problem with an employee’s sign-in details and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Both models were already widely available. Google’s security team blocked the access, and the company says its products kept working as usual.
+
+Google says it found no signs that anyone changed the models or that anyone inside the company helped. It also found no signs that the attacker got customer data, user data, or training data, or reached any other models, including models Google had not yet released.
+
+Google is working with police to find out who was behind the break-in. It says it has seen other attempts to copy AI models and uses automatic checks to spot them. It also says AI companies can help protect each other by sharing what they learn about attacks.
+
+That brings us to a talk about what privacy tools can and can’t do. Its main point is simple: privacy is a way to protect people, not the end goal.
+
+Privacy was once a cause pushed by small groups. Now it’s part of laws, research, and the products we use. Companies big and small can use tools that work with data without showing the data itself. But hiding information doesn’t always change what a company can do with it. An ad service can keep your browsing history away from advertisers and still use it to choose the same harmful ads. An AI tool can still learn from the same personal data, even when it keeps that data out of sight. And a private age check can still lock you out if you can’t prove your age.
+
+So the speakers ask two questions: What harm does the tool stop, and what harm does it still allow? It’s not enough to ask how little data a system needs. We also need to ask what the system is allowed to do with that data. The goal is to give people more control, not just to hide more of what the system does.
+
+Next, two stories about smaller AI models. The first is Marlin-4B, a model built from Qwen3.5-4B that you can run on your own computer. Its team wants to know whether better memory can help a small model give better answers.
+
+The download is 2.6 gigabytes. The team reports about 115 tokens per second on an Apple M4 Max. Tokens are small pieces of text. Marlin averaged 66 percent across six tests of math, science, coding, and following instructions. That put it just ahead of Mistral’s much larger Devstral 24B, at 65.1 percent.
+
+But the headline goes too far when it comes to Gemma 12B. Gemma scored 78 percent and beat Marlin on all six tests. It also needed a much bigger file, at 7.5 gigabytes. The team posted the full test results so others can check the numbers.
+
+The idea is to give the model a small place to save notes while it works. On its next pass, it can read those notes instead of writing over them. It does this without adding new parts for the model to learn. In one math test, a version based on NVIDIA’s Dory model went from 21.4 percent to 70 percent in fast mode. You can try Marlin in your browser or run it on your own machine with Ollama.
+
+The second story asks a different question: what if people built tiny chatbots together, instead of leaving the work to big companies?
+
+The speaker starts with the way we use language. How we speak says something about what we know, what we believe, and where we come from. When we don’t know enough or can’t find the right words, we ask other people for help. Those differences help language change and give us new ways to think.
+
+Big companies bring text from many people together to train one big model. The speaker asks what we might lose when we hear from one chatbot instead of many different people. The talk shows how to build a tiny bot from scratch using text you choose yourself. These bots aren’t meant to answer everything. They get things wrong, leave things out, and show the choices their makers made. Building one lets you test your own ideas and see how bigger bots work. The talk shows two examples: one bot for a theater show in Hamburg and another for an online space in Frankfurt.
+
+From AI, let’s move to two projects about electricity. First, 380kv.eu shows live electricity data for Europe, one country at a time. The page we saw lists 14 countries where the data isn’t ready yet: Ireland, Iceland, Switzerland, Cyprus, Malta, Albania, Bulgaria, Greece, Kosovo, Montenegro, North Macedonia, Serbia, Moldova, and Ukraine.
+
+Each country has the same message: “Not yet.” Next to it is a link that says, “Want it? Mail us.” If you click the link for Greece, for example, it opens a new email with the team’s address already filled in. The subject is “380kv.eu: Greece.” You can add a note and send it without looking up whom to contact. The site gives no date for Greece or any of the other 13 countries.
+
+In the United States, Mark Litwintschik takes a close look at a map of solar farms across the 48 states that are joined together. The third version covers more than 5.4 million rows of solar panels, up from 3.4 million in the last version. That’s a count of rows, not of individual panels.
+
+The map also shows 20,565 solar projects and 33,253 groups of panels. One project can have as many as 126 groups. For each project, you can see when it opened, how much land it covers, and how much power it can produce.
+
+The new version also marks more than 11,000 inverters. These devices change the power from solar panels into a form that homes and businesses can use. But several states have no inverters shown on the map.
+
+Mark used DuckDB to turn the map data into smaller files in a format called Parquet. He sorted the data so places close together on the map stayed close together in the files. Then he used QGIS to show which way the rows run and where the data came from. At one solar farm in Southern California, he found missing rows, rows that were only partly shown, and a few single rows shown as two separate pieces.
+
+Before we go, two quick items we only have in outline. One is an Ask HN thread about short books that teach you a lot in a few pages. We don’t have the full post or top replies, so we can’t tell you which books people chose, why they liked them, or where they disagreed.
+
+The other is a headline about Masahiro Hara, the Japanese engineer behind the QR code. It says he got an idea from playing Go with his father. In Go, players take turns placing black and white stones on a board marked with a grid. The article page was blocked, so we can’t say exactly how the game shaped the design.
+
+We didn’t get the Hacker News comments for today’s stories, apart from the older glibc exchange cited in Wakefield’s report. If you have the full posts or top replies, send them our way.
+
+That’s it for Hacker News Daily Podcast. Thanks for listening, and see you next time.
